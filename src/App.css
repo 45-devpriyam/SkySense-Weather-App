@@ -1,0 +1,219 @@
+/* Global layout — SkySense dashboard shell */
+
+ :root {
+  --accent: #7c3aed;
+  --font-size: 15px;
+}
+
+html {
+  min-height: 100vh;
+  background-color: #0a0e1a;
+}
+
+html[data-theme='light'] {
+  background-color: #f1f5f9;
+}
+
+body,
+#root {
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+html[data-theme='dark'] {
+  --bg: #0a0e1a;
+  --sidebar-bg: #080c14;
+  --nav-bg: rgba(8, 12, 20, 0.92);
+  --card-bg: #111827;
+  --input-bg: #0f172a;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+html[data-theme='light'] {
+  --bg: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --nav-bg: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+}
+
+body {
+  font-size: var(--font-size, 15px);
+}
+
+.mainShell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* Fills space below navbar so routed pages never show a gap */
+.outletFill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 5rem;
+  flex: 1;
+  align-items: start;
+}
+
+.centerPanel {
+  min-width: 0;
+}
+
+.rightPanel {
+  min-width: 0;
+}
+
+.pageOutlet {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 5rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .pageOutlet {
+    padding: 0.75rem 0.75rem 5.5rem;
+  }
+}
+
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  max-width: min(360px, calc(100% - 2rem));
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: #7f1d1d;
+  border: 1px solid #fecaca;
+  color: #fef2f2;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: toastIn 0.25s ease;
+}
+
+.toastSuccess {
+  background: #14532d;
+  border-color: #86efac;
+  color: #ecfdf5;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileNav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(8, 12, 20, 0.96);
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  align-items: center;
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme='light'] .mobileNav {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.mobileNavBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 10px;
+  flex: 1;
+  max-width: 72px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.mobileNavBtn:hover,
+.mobileNavBtnActive {
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.mobileNavIcon {
+  font-size: 1.25rem;
+}
+
+/* Tablet: 2 columns, no sidebar (handled in Sidebar.module.css) */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr 300px;
+    padding: 1rem 1rem 5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .rightPanel {
+    order: 2;
+  }
+}
+
+/* Mobile: single column + bottom nav */
+@media (max-width: 640px) {
+  .contentGrid {
+    padding: 0.75rem 0.75rem 5.5rem;
+    gap: 1rem;
+  }
+
+  .mobileNav {
+    display: flex;
+  }
+}

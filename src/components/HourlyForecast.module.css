@@ -1,0 +1,165 @@
+.section {
+  margin-top: 1.5rem;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #7c3aed) rgba(30, 41, 59, 0.5);
+}
+
+.scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.45);
+  border-radius: 999px;
+}
+
+.hourCard {
+  flex: 0 0 auto;
+  min-width: 88px;
+  padding: 0.85rem 0.65rem;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.hourCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.time {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.hourIcon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 0.35rem;
+  object-fit: contain;
+}
+
+.hourTemp {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.forecastSection {
+  margin-top: 1.25rem;
+}
+
+.forecastTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.75rem;
+}
+
+.forecastScroll {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #7c3aed) rgba(30, 41, 59, 0.5);
+}
+
+.forecastScroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.forecastScroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.45);
+  border-radius: 999px;
+}
+
+.forecastCard {
+  flex: 0 0 auto;
+  width: 172px;
+  background: #111827;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #1e293b;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecastCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent, #7c3aed);
+  box-shadow: 0 16px 45px rgba(124, 58, 237, 0.12);
+}
+
+.forecastCardToday {
+  border: 2px solid var(--accent, #7c3aed);
+  background: #0f172a;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18), 0 16px 45px rgba(124, 58, 237, 0.12);
+}
+
+.forecastDay {
+  font-weight: 800;
+  color: var(--accent, #7c3aed);
+  margin-bottom: 2px;
+}
+
+.forecastDate {
+  color: #64748b;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.forecastIcon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 0 auto 6px;
+  display: block;
+}
+
+.forecastMax {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 2px;
+}
+
+.forecastMin {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.forecastCond {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  margin-top: 8px;
+  line-height: 1.25;
+  min-height: 2.2em;
+}
+
+.forecastRain {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-top: 8px;
+}

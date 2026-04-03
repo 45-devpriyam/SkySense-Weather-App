@@ -1,0 +1,178 @@
+.section {
+  margin-bottom: 1.25rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.card {
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  min-height: 130px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.cardTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.65rem;
+}
+
+/* Rain bars */
+.rainBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 64px;
+  padding-top: 0.25rem;
+}
+
+.rainBar {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--accent, #7c3aed), #4c1d95);
+  min-height: 4px;
+  opacity: 0.85;
+  transition: height 0.3s;
+}
+
+.rainValue {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rainSub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* UV gauge */
+.uvWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.uvSvg {
+  width: 88px;
+  height: 88px;
+}
+
+.uvValue {
+  position: absolute;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.uvCenter {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sunIcon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: #fbbf24;
+  font-size: 1rem;
+}
+
+/* Wind 3D bars */
+.windBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  height: 70px;
+  perspective: 120px;
+}
+
+.windBar3d {
+  width: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0c4a6e 100%);
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.5);
+  transform: rotateX(12deg);
+  transition: height 0.3s;
+}
+
+.windValue {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.windUnit {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Humidity */
+.humidityRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.humidityIcon {
+  font-size: 2.25rem;
+  color: #38bdf8;
+}
+
+.humidityText {
+  flex: 1;
+}
+
+.humidityPct {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.humidityLabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

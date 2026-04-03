@@ -1,0 +1,436 @@
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 5rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 0.75rem 0.75rem 5.5rem;
+  }
+}
+
+/* —— Page header —— */
+.pageHeader {
+  margin-bottom: 1.75rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin: 0 0 0.35rem;
+}
+
+.cityName {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.metaLine {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* —— Top stats row —— */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background: #0d1117;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  border-color: #334155;
+}
+
+.statCardMax {
+  border-top: 3px solid #ef4444;
+}
+
+.statCardMin {
+  border-top: 3px solid #3b82f6;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dropletIcon {
+  font-size: 1.1rem;
+  color: #38bdf8;
+}
+
+.statValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.statNumber {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+}
+
+.statAccentRed {
+  color: #fca5a5;
+}
+
+.statAccentBlue {
+  color: #93c5fd;
+}
+
+.trendArrow {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #a78bfa;
+  line-height: 1;
+}
+
+.statHint {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* —— Chart cards —— */
+.chartCard {
+  background: #0d1117;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.2s;
+}
+
+.chartCard:hover {
+  border-color: #334155;
+}
+
+.chartCardTitle {
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 20px;
+}
+
+/* —— Vertical bar charts —— */
+.verticalChart {
+  position: relative;
+  --chart-h: 200px;
+  padding-bottom: 4px;
+}
+
+.gridBackdrop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2rem;
+  bottom: 2.25rem;
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 23px,
+    rgba(148, 163, 184, 0.1) 23px,
+    rgba(148, 163, 184, 0.1) 24px
+  );
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.barsRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+  min-height: var(--chart-h);
+  padding: 0 0.25rem;
+}
+
+.barColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100px;
+}
+
+.valueOnBar {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  min-height: 2.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.barTrack {
+  width: 100%;
+  max-width: 48px;
+  min-height: var(--chart-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+
+.barSizer {
+  width: 100%;
+  max-width: 48px;
+  height: var(--chart-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.barWrap {
+  position: relative;
+  width: 100%;
+  max-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  min-height: 8px;
+}
+
+.hoverPopup {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+  min-width: max-content;
+}
+
+.barWrap:hover .hoverPopup {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hoverPopupMain {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.hoverPopupSub {
+  display: block;
+  font-size: 0.65rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.verticalBar {
+  width: 100%;
+  height: 100%;
+  min-height: 8px;
+  border-radius: 6px 6px 2px 2px;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  cursor: default;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.barWrap:hover .verticalBar {
+  opacity: 0.85;
+  filter: brightness(1.08);
+}
+
+.gradTemp {
+  background: linear-gradient(180deg, var(--accent, #7c3aed) 0%, #a855f7 100%);
+}
+
+.gradHumidity {
+  background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.gradWind {
+  background: linear-gradient(180deg, #10b981 0%, #34d399 100%);
+}
+
+.timeBelow {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.baseline {
+  height: 2px;
+  background: #1e293b;
+  margin-top: 4px;
+  border-radius: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* —— Rain horizontal bars —— */
+.rainList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rainRow {
+  display: grid;
+  grid-template-columns: 72px 1fr 42px;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .rainRow {
+    grid-template-columns: 64px 1fr 38px;
+    gap: 0.5rem;
+  }
+}
+
+.rainTime {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.rainTrack {
+  height: 12px;
+  background: rgba(30, 41, 59, 0.85);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.rainFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease, opacity 0.2s;
+  min-width: 4px;
+}
+
+.rainFill:hover {
+  opacity: 0.85;
+}
+
+.rainPct {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: #94a3b8;
+  padding: 3rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+[data-theme='light'] .statCard,
+[data-theme='light'] .chartCard {
+  background: #fff;
+  border-color: #e2e8f0;
+}
+
+[data-theme='light'] .title {
+  color: #0f172a;
+}
+
+[data-theme='light'] .chartCardTitle,
+[data-theme='light'] .statNumber {
+  color: #0f172a;
+}
+
+[data-theme='light'] .valueOnBar {
+  color: #1e293b;
+}
+
+[data-theme='light'] .gridBackdrop {
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 23px,
+    rgba(100, 116, 139, 0.12) 23px,
+    rgba(100, 116, 139, 0.12) 24px
+  );
+}
